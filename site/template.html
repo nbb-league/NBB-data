@@ -156,6 +156,63 @@ button, input, select { font-family: var(--body); }
 .dy .n.h { color: var(--home); }
 .dy .n.a { color: var(--away); }
 .dy.gone { opacity: .4; }
+/* Lineup grid */
+.lg-heads { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lg-t { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--home); border-radius: 12px; padding: 9px 11px; }
+.lg-t.a { border-top-color: var(--away); }
+.lg-tn { display: flex; align-items: center; gap: 6px; font: 700 15px var(--display); letter-spacing: .02em; }
+.lg-t.h .lg-tn { color: var(--home); } .lg-t.a .lg-tn { color: var(--away); }
+.lg-tt b { font: 700 26px var(--display); font-variant-numeric: tabular-nums; } .lg-tt small { color: var(--muted); font-size: 12px; }
+.lg-pips { display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px; margin: 6px 0 4px; }
+.lg-pips i { height: 8px; border-radius: 2px; border: 1px dashed var(--line); background: transparent; }
+.lg-pips.h i.on { background: var(--home); border: 1px solid var(--home); } .lg-pips.a i.on { background: var(--away); border: 1px solid var(--away); }
+.lg-ps { font-size: 12px; color: var(--muted); } .lg-ps b { color: var(--ink); }
+.lg-key { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin: 10px 2px 2px; }
+.lg-key i.k { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; border: 1px solid var(--line); }
+.lg-key i.k.play { border-left: 4px solid var(--ink); background: var(--surface); } .lg-key i.k.ng { background: repeating-linear-gradient(135deg, var(--soft), var(--soft) 3px, transparent 3px, transparent 6px); border-style: dashed; } .lg-key i.k.out { background: var(--out-bg); }
+.lg-row { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); gap: 5px; align-items: stretch; margin-top: 5px; }
+.lg-sl { display: flex; align-items: center; justify-content: center; font: 700 11px var(--display); letter-spacing: .04em; color: var(--muted); }
+.lg-c { border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; background: var(--surface); min-height: 48px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.lg-c.a { text-align: right; align-items: flex-end; }
+.lg-c.play.h { border-left: 5px solid var(--home); } .lg-c.play.a { border-right: 5px solid var(--away); }
+.lg-c.ng { background: repeating-linear-gradient(135deg, var(--soft), var(--soft) 6px, transparent 6px, transparent 12px); border-style: dashed; color: var(--muted); }
+.lg-c.out { background: var(--out-bg); border-color: transparent; color: var(--out-fg); }
+.lg-c.empty { border-style: dashed; color: var(--muted); }
+.lg-nm { font-size: 13.5px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.lg-c.ng .lg-nm, .lg-c.out .lg-nm { font-weight: 500; }
+.lg-note { display: block; font-weight: 500; font-size: 11px; opacity: .7; }
+.lg-e { font-style: italic; font-weight: 400; }
+.lg-v b { font: 700 19px var(--display); font-variant-numeric: tabular-nums; } .lg-v small { font-size: 11px; color: var(--muted); margin-left: 4px; }
+.lg-bn { margin-top: 10px; } .lg-bn summary { cursor: pointer; font: 700 12px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 2px; }
+.lg-bench { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .lg-bench > div:last-child { text-align: right; } .lg-b { font-size: 13px; padding: 4px 0; border-top: 1px solid var(--line); }
+.lg-wk { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+/* UI v2 */
+.tabbar { position: sticky; top: 0; z-index: 20; background: var(--bg); margin-top: 6px; justify-content: space-around; }
+.tabbar .nt { flex: 1; padding: 12px 4px 10px; font-size: 14px; text-align: center; }
+.tabmore { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+.tabmore[hidden] { display: none; }
+.tabmore .nt { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; font-size: 13px; }
+.tabmore .nt[aria-selected="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; }
+.nt-more span { font-size: 11px; }
+body:not([data-v="z"]):not([data-v="n"]):not([data-v="q"]) #news { display: none !important; }
+#view-m > .title { display: none; }
+#view-m .eyebrow { margin: 10px 0 0; text-transform: none; letter-spacing: 0; font: 500 12px var(--body); }
+#view-m .mtog { margin: 6px 0 10px; } #view-m .mtog button { min-height: 34px; font-size: 12.5px; }
+#view-m .mtogh { display: none; }
+#view-m #daychk, #view-m .board + section .hint { display: none; }
+.sbrow { margin-top: 8px; }
+.top { padding: 10px 14px; }
+#view-m .strip { grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; scrollbar-width: none; }
+#view-m .strip::-webkit-scrollbar { display: none; }
+#view-m .strip > * { scroll-snap-align: start; }
+#view-m .stale { background: none; color: var(--muted); padding: 0; font-size: 12px; margin: 2px 0 8px; }
+#newsteaser > * { font-size: 14px; } #newsteaser { margin: 0 0 8px; }
+#newsteaser [data-tgo] { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fold { border-top: 1px solid var(--line); margin-top: 14px; }
+.fold > summary { cursor: pointer; list-style: none; min-height: 46px; display: flex; align-items: center; font: 700 15px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: '+'; margin-left: auto; font-size: 22px; }
+.fold[open] > summary::after { content: '\2212'; }
 .lineups { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 @media (max-width: 400px) { .lineups { grid-template-columns: 1fr; } }
 .lu { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
@@ -3165,7 +3222,7 @@ function setView(v) {
   if (v === 's') { paintSchedule(); paintSOS(); }
   setHash();
 }
-document.querySelector('.tabbar').addEventListener('click', e => { const b = e.target.closest('.nt'); if (b) { setView(b.dataset.v); try { b.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (x) {} } });
+document.querySelector('.tabbar').addEventListener('click', e => { const b = e.target.closest('.nt'); if (b && b.dataset.v) { setView(b.dataset.v); try { b.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (x) {} } });
 const tb = document.querySelector('.tabbar'); const tbHint = () => tb.classList.toggle('more', tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 6); tb.addEventListener('scroll', tbHint); window.addEventListener('resize', tbHint); setTimeout(tbHint, 50);
 $('newsteaser').addEventListener('click', e => { if (e.target.closest('[data-tgo]')) setView('n'); });
 $('lbtabs').addEventListener('click', e => { const b = e.target.closest('[data-ly]'); if (!b) return; lview = b.dataset.ly; paintPlayers(); });
@@ -3269,7 +3326,7 @@ $('hm-body').addEventListener('click', e => {
   const g = e.target.closest('[data-hmgo]'); if (g) { setView(g.dataset.hmgo); window.scrollTo(0, 0); return; }
   const m = e.target.closest('[data-hmm]'); if (m) { S.m = +m.dataset.hmm; tab = 'H'; LAST = null; setView('m'); paintNames(); paintStrip(); renderRoster(); paintDays(); updBoard(); window.scrollTo(0, 0); }
 });
-if (!/^#./.test(location.hash)) setView('z');
+if (!/^#./.test(location.hash)) setView('m');
 /*/NBBHOME:JS*/
 
 /*NBBPICK:JS*/
@@ -3295,7 +3352,7 @@ function choosePick(id) {
   MYT = id; hmTeam = id;
   try { if (id) localStorage.setItem('nbbHomeTeam', String(id)); else localStorage.removeItem('nbbHomeTeam'); localStorage.setItem('nbbPickSeen', '1'); } catch (e) {}
   applyMyTeam(); hidePick();
-  paintNames(); paintStrip(); renderRoster(); paintDays(); updBoard(); setView('z'); window.scrollTo(0, 0);
+  paintNames(); paintStrip(); renderRoster(); paintDays(); updBoard(); setView('m'); window.scrollTo(0, 0);
 }
 document.addEventListener('click', e => {
   const c = e.target.closest && e.target.closest('[data-pk]'); if (c && $('pkov') && $('pkov').contains(c)) { choosePick(+c.dataset.pk); return; }
@@ -3304,11 +3361,40 @@ document.addEventListener('click', e => {
 });
 (function () { let seen = true; try { seen = !!localStorage.getItem('nbbPickSeen') || !!localStorage.getItem('nbbHomeTeam'); } catch (e) {}
   applyMyTeam();
-  if (MYT) { paintStrip(); updBoard(); }
+  if (MYT) { paintNames(); paintStrip(); renderRoster(); paintDays(); updBoard(); }
   if (!seen && pickCanSave() && !/^#./.test(HASH0)) showPick(false); })();
 /*/NBBPICK:JS*/
 
 
+
+/*UI2_START*/
+/* ---- Navigation v2: four main tabs plus a More menu; matchup screen trimmed; extras folded away ---- */
+(function () {
+  const bar = document.querySelector('.tabbar'); if (!bar) return;
+  const hq = !!$('nt-q');
+  const main = hq ? ['q', 'm', 'r', 'g'] : ['m', 'n', 'e', 't'];
+  const all = Array.from(bar.querySelectorAll('.nt'));
+  const more = document.createElement('div'); more.className = 'tabmore'; more.id = 'tabmore'; more.hidden = true;
+  const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'nt nt-more'; mb.id = 'nt-more'; mb.setAttribute('aria-expanded', 'false'); mb.innerHTML = 'More <span aria-hidden="true">▾</span>';
+  const order = main.map(k => $('nt-' + k)).filter(Boolean);
+  all.forEach(b => { if (!main.includes(b.dataset.v)) more.appendChild(b); });
+  order.forEach(b => bar.appendChild(b)); bar.appendChild(mb);
+  bar.insertAdjacentElement('afterend', more);
+  const sync = () => { const sel = Array.from(more.querySelectorAll('.nt')).some(b => b.getAttribute('aria-selected') === 'true'); mb.setAttribute('aria-selected', sel); };
+  const open = on => { more.hidden = !on; mb.setAttribute('aria-expanded', on); };
+  mb.addEventListener('click', () => open(more.hidden));
+  more.addEventListener('click', e => { const b = e.target.closest('.nt'); if (b) { setView(b.dataset.v); open(false); window.scrollTo(0, 0); } });
+  new MutationObserver(sync).observe(more, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+  document.body.dataset.v = curView; sync();
+  const _sv = setView; setView = function (v) { _sv(v); document.body.dataset.v = curView; open(false); sync(); };
+  // Matchups: fold the long reference sections into collapsibles
+  [['Model settings', 'Model settings'], ['Rosters', 'Rosters'], ['How the odds work', 'How the odds work']].forEach(([lab, ttl]) => {
+    const s = document.querySelector('#view-m section[aria-label="' + lab + '"]'); if (!s || s.dataset.fold) return; s.dataset.fold = 1;
+    const h = s.querySelector('h2'); if (h) h.remove();
+    const d = document.createElement('details'); d.className = 'fold'; d.innerHTML = '<summary>' + ttl + '</summary>'; s.parentNode.insertBefore(d, s); d.appendChild(s);
+  });
+})();
+/*UI2_END*/
 
 /*LOBOS_PORT_START*/
 /*LOBOS_PORT_PLAYER_START*//* ---- Player card: recent games ---- */
@@ -3396,24 +3482,47 @@ function hqFullMarks() {
   info.forEach(([tid, c]) => { days[tid] = []; near[tid] = []; for (let d = Math.max(0, S.first); d <= S.last; d++) { const f = full(tid, d), k = cnt(tid, d); if (f) days[tid].push(d); else if (k >= 12) near[tid].push(d); const b = row.querySelector('[data-day="' + d + '"] .n.' + c); if (b && f) b.insertAdjacentHTML('beforeend', '<i class="hq-fl" title="Enough healthy players with games to fill all 14 slots" style="font-style:normal;font-size:10px;margin-left:1px">✓</i>'); } });
   const WD3 = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], nm = id => esc(TEAMS[id].short), lst = id => { const a = days[id].map(d => WD3[d] + ' ✓').concat(near[id].map(d => WD3[d] + ' ' + cnt(id, d) + '/14')); return a.length ? a.join(', ') : 'none'; };
   let el = $('hq-full'); if (!el) { el = document.createElement('p'); el.id = 'hq-full'; el.className = 'hint'; el.style.margin = '6px 0'; row.insertAdjacentElement('afterend', el); }
-  el.innerHTML = '<b>✓ = full 14-slot lineup possible</b> (day-to-day players counted as playing, out players not). Days with 12 or 13 slots filled are listed too. ' + nm(m[0]) + ': ' + lst(m[0]) + '. ' + nm(m[1]) + ': ' + lst(m[1]) + '.';
+  el.innerHTML = '<b>✓ full lineup possible.</b> ' + nm(m[0]) + ': ' + lst(m[0]) + ' · ' + nm(m[1]) + ': ' + lst(m[1]);
 }
 function hqPaintBox() {
+  /* Lineup grid: both teams slot by slot for the chosen day. Solid bar = has a game, hatched = no game, red = out. */
   const old = $('hq-box'); if (old) old.remove();
   const el = $('lineups'); if (!el) return;
-  const d = S.day, m = MATCHUPS[S.m];
-  if (typeof BOX === 'undefined' || !BOX || !BOX[d] || !m) return;
-  const a = m[0], b = m[1], f1 = x => x.toFixed(1), nm = id => TEAMS[id].short;
-  const tot = (x, p) => '<b style="font-size:20px">' + f1(x) + '</b><div style="font-size:12px;color:var(--muted)">proj ' + f1(p) + '</div>';
-  let body = '';
-  {
-    const X = hqBoxTeam(a, d), Y = hqBoxTeam(b, d), n = Math.max(X.rows.length, Y.rows.length);
-    const cell = (r, right) => { if (!r) return '<div></div>'; const diff = r.proj == null ? 0 : r.act - r.proj, col = r.proj == null ? '' : (diff > 0.5 ? 'color:#1a8f4a;' : (diff < -0.5 && r.proj > 0 ? 'color:#c0392b;' : '')); return '<div style="min-width:0;text-align:' + (right ? 'right' : 'left') + '"><div style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + hqNm(r.name) + '</div><div><b style="font-size:17px;' + col + '">' + f1(r.act) + '</b> <small style="color:var(--muted)">' + (r.proj == null ? '' : f1(r.proj)) + '</small>' + (r.st ? ' ' + r.st : '') + (r.ng ? ' <span class="chip ng">NO GAME</span>' : '') + '</div></div>'; };
-    let rows = ''; for (let i = 0; i < n; i++) rows += '<div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:6px;padding:6px 0;border-top:1px solid var(--line);align-items:center">' + cell(X.rows[i], false) + '<div style="text-align:center;font-size:11px;font-weight:700;color:var(--muted)">' + esc((X.rows[i] || Y.rows[i] || {}).slot || '') + '</div>' + cell(Y.rows[i], true) + '</div>';
-    body = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px"><div><div style="font-size:13px;font-weight:600">' + esc(nm(a)) + '</div>' + tot(X.act, X.proj) + '</div><div style="text-align:right"><div style="font-size:13px;font-weight:600">' + esc(nm(b)) + '</div>' + tot(Y.act, Y.proj) + '</div></div>' + rows + hqBenchHTML(X, Y, d) + '<p class="hint" style="margin:6px 0 0">Big number = actual points, small = projected for that day. Green = beat the projection, red = fell short. Bench points do not count. Projections are this site\'s model, not ESPN\'s.</p>';
-  }
-  let WA = 0, WAp = 0, WB = 0, WBp = 0; Object.keys(BOX).map(Number).forEach(k => { const x = hqBoxTeam(a, k), y = hqBoxTeam(b, k); WA += x.act; WAp += x.proj; WB += y.act; WBp += y.proj; });
-  el.innerHTML = '<div style="grid-column:1/-1;font-size:12px;color:var(--muted);margin-bottom:6px">Actual vs projected for this day. Week so far: ' + esc(nm(a)) + ' ' + f1(WA) + ' (proj ' + f1(WAp) + ') · ' + esc(nm(b)) + ' ' + f1(WB) + ' (proj ' + f1(WBp) + ')</div><div style="grid-column:1/-1">' + body + '</div>';
+  const d = S.day, m = MATCHUPS[S.m]; if (!m) return;
+  const a = m[0], b = m[1], f1 = x => x.toFixed(1), has = typeof BOX !== 'undefined' && BOX && BOX[d];
+  const gone = d < S.first || d > S.last;
+  const rowsOf = (tid, cls) => {
+    if (has) {
+      const X = hqBoxTeam(tid, d);
+      return { act: X.act, proj: X.proj, bench: X, rows: X.rows.map(r => { const p = P.find(q => jnorm(q.name) === jnorm(r.name)), out = p && (p.role === 'IR' || p.status === 'OUT'); return { slot: r.slot, name: r.name, state: r.ng ? 'ng' : out ? 'out' : 'play', big: r.ng || out ? null : r.act, small: r.proj, st: r.st }; }) };
+    }
+    const L = lineupFor(tid, d), exp = LAST ? (tid === a ? LAST.dayA[d] : LAST.dayB[d]) : null;
+    return { act: null, proj: exp != null ? exp : L.rows.reduce((t0, x) => t0 + (x.p ? x.mu : 0), 0), L, rows: L.rows.map(x => {
+      if (x.p) return { slot: x.slot, name: x.p.name, state: 'play', big: null, small: x.mu, st: (x.p.status === 'DTD' ? '<span class="chip dtd">DTD</span>' : '') + (x.added ? ' <span class="chip dtd">ADDED</span>' : ''), note: x.ng ? 'in for ' + x.ng : '' };
+      const s = x.idle || '', ng = / \(no game\)$/.test(s), ot = /^(.*) \(out( until [^)]*)?\)$/.exec(s);
+      return { slot: x.slot, name: ng ? s.replace(/ \(no game\)$/, '') : ot ? ot[1] : '', state: ng ? 'ng' : ot ? 'out' : 'empty', st: ot && ot[2] ? '<span class="chip out">OUT' + esc(ot[2]) + '</span>' : '' };
+    }) };
+  };
+  const A = rowsOf(a, 'h'), B = rowsOf(b, 'a'), n = Math.max(A.rows.length, B.rows.length);
+  const cell = (r, side) => {
+    if (!r) return '<div class="lg-c empty"></div>';
+    const state = r.state, big = r.big != null ? '<b>' + f1(r.big) + '</b><small>' + (r.small != null ? 'proj ' + f1(r.small) : '') + '</small>' : (state === 'play' && r.small != null ? '<b>' + f1(r.small) + '</b><small>proj</small>' : '');
+    const tag = state === 'ng' ? '<span class="chip ng">NO GAME</span>' : state === 'out' ? (r.st ? '' : '<span class="chip out">OUT</span>') : state === 'empty' ? '<span class="lg-e">Empty slot</span>' : '';
+    return '<div class="lg-c ' + state + ' ' + side + '"><div class="lg-nm">' + (r.name ? hqNm(r.name) : '') + ' ' + tag + (r.st ? ' ' + r.st : '') + (r.note ? '<small class="lg-note">' + esc(r.note) + '</small>' : '') + '</div>' + (big ? '<div class="lg-v">' + big + '</div>' : '') + '</div>';
+  };
+  const playing = T => T.rows.filter(r => r.state === 'play').length;
+  const pips = (T, side) => '<div class="lg-pips ' + side + '">' + Array.from({ length: 14 }, (_, k) => '<i class="' + (k < playing(T) ? 'on' : '') + '"></i>').join('') + '</div>';
+  const head = (T, tid, side) => '<div class="lg-t ' + side + '"><div class="lg-tn"><img class="logo s" alt="" src="' + LOGO[tid] + '">' + esc(TEAMS[tid].short) + '</div><div class="lg-tt">' + (has ? '<b>' + f1(T.act) + '</b> <small>proj ' + f1(T.proj) + '</small>' : '<b>' + f1(T.proj) + '</b> <small>expected</small>') + '</div>' + pips(T, side) + '<div class="lg-ps"><b>' + playing(T) + '</b> of 14 slots have a game</div></div>';
+  let rows = ''; for (let i = 0; i < n; i++) rows += '<div class="lg-row">' + cell(A.rows[i], 'h') + '<div class="lg-sl">' + esc((A.rows[i] || B.rows[i] || {}).slot || '') + '</div>' + cell(B.rows[i], 'a') + '</div>';
+  let bench = '';
+  if (has) bench = hqBenchHTML(A.bench, B.bench, d);
+  else { const bl = L => (L.sit || []).map(p => ({ p, mu: muOf(p) })).sort((x, z) => z.mu - x.mu).map(o => '<div class="lg-b">' + hqNm(o.p.name) + (o.p.status === 'DTD' ? ' <span class="chip dtd">DTD</span>' : '') + ' <b>' + o.mu.toFixed(1) + '</b></div>').join('') || '<div class="lg-b" style="color:var(--muted)">No bench players have a game</div>'; bench = '<div class="lg-bench"><div>' + bl(A.L) + '</div><div>' + bl(B.L) + '</div></div>'; }
+  let WA = 0, WAp = 0, WB = 0, WBp = 0; if (typeof BOX !== 'undefined' && BOX) Object.keys(BOX).map(Number).forEach(k => { const x = hqBoxTeam(a, k), y = hqBoxTeam(b, k); WA += x.act; WAp += x.proj; WB += y.act; WBp += y.proj; });
+  const wk = (typeof BOX !== 'undefined' && BOX && Object.keys(BOX).length) ? '<p class="lg-wk">Week so far: <b>' + esc(TEAMS[a].short) + ' ' + f1(WA) + '</b> (proj ' + f1(WAp) + ') · <b>' + esc(TEAMS[b].short) + ' ' + f1(WB) + '</b> (proj ' + f1(WBp) + ')</p>' : '';
+  el.innerHTML = '<div style="grid-column:1/-1" class="lg"><div class="lg-heads">' + head(A, a, 'h') + head(B, b, 'a') + '</div>' +
+    '<div class="lg-key"><span><i class="k play"></i>Has a game</span><span><i class="k ng"></i>No game</span><span><i class="k out"></i>Out</span></div>' + rows +
+    '<details class="lg-bn"' + (gone ? '' : '') + '><summary>Bench</summary>' + bench + '</details>' + wk +
+    '<p class="hint" style="margin:6px 0 0">' + (has ? 'Big number is points scored, small is the projection. Green means a player beat his projection, red means he fell short. ' : 'Numbers are projections for that day. ') + 'Hatched slots have no game that day; the model fills them with the best bench player who plays.</p></div>';
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-day]')) setTimeout(() => { try { hqPaintBox(); } catch (er) {} }, 0); });
 { const _pd = paintDays; paintDays = function () { _pd(); try { hqFullMarks(); } catch (e) {} try { hqPaintBox(); } catch (e) { window.__be = String(e.stack || e); } }; }
