@@ -208,6 +208,12 @@ body:not([data-v="z"]):not([data-v="n"]):not([data-v="q"]) #news { display: none
 #view-m .stale { background: none; color: var(--muted); padding: 0; font-size: 12px; margin: 2px 0 8px; }
 #newsteaser > * { font-size: 14px; } #newsteaser { margin: 0 0 8px; }
 #newsteaser [data-tgo] { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (hover: hover) and (pointer: fine) {
+  .scroll, .wkpick, .hsub, .hsub2, .stc, .pyrs, #view-m .strip { scrollbar-width: thin !important; padding-bottom: 6px; cursor: grab; }
+  .scroll::-webkit-scrollbar, .wkpick::-webkit-scrollbar, .hsub::-webkit-scrollbar, .hsub2::-webkit-scrollbar, .stc::-webkit-scrollbar, .pyrs::-webkit-scrollbar, #view-m .strip::-webkit-scrollbar { display: block !important; height: 8px; }
+  .scroll::-webkit-scrollbar-thumb, .wkpick::-webkit-scrollbar-thumb, .hsub::-webkit-scrollbar-thumb, .hsub2::-webkit-scrollbar-thumb, .stc::-webkit-scrollbar-thumb, .pyrs::-webkit-scrollbar-thumb, #view-m .strip::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+}
+@media (min-width: 760px) { #view-m .strip { grid-auto-columns: calc(33.33% - 7px); } }
 .fold { border-top: 1px solid var(--line); margin-top: 14px; }
 .fold > summary { cursor: pointer; list-style: none; min-height: 46px; display: flex; align-items: center; font: 700 15px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .fold > summary::-webkit-details-marker { display: none; }
@@ -3365,6 +3371,24 @@ document.addEventListener('click', e => {
 /*/NBBPICK:JS*/
 
 
+
+/*SCROLLX_START*/
+/* Desktop: sideways scrollers respond to the mouse wheel and click-drag, and show a scrollbar */
+(function () {
+  const SEL = '.scroll, .wkpick, .hsub, .hsub2, .stc, .pyrs, .tabbar, .tabmore, #view-m .strip';
+  const wire = el => {
+    if (el.dataset.sx) return; el.dataset.sx = 1;
+    el.addEventListener('wheel', e => { if (el.scrollWidth <= el.clientWidth + 2) return; if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { const m = el.scrollLeft; el.scrollLeft += e.deltaY; if (el.scrollLeft !== m) e.preventDefault(); } }, { passive: false });
+    let down = false, sx = 0, sl = 0, moved = false;
+    el.addEventListener('mousedown', e => { if (e.button !== 0 || el.scrollWidth <= el.clientWidth + 2) return; down = true; moved = false; sx = e.clientX; sl = el.scrollLeft; });
+    window.addEventListener('mousemove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; el.style.scrollSnapType = 'none'; el.style.cursor = 'grabbing'; } if (moved) el.scrollLeft = sl - dx; });
+    window.addEventListener('mouseup', () => { if (!down) return; down = false; el.style.cursor = ''; el.style.scrollSnapType = ''; });
+    el.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  };
+  const all = () => document.querySelectorAll(SEL).forEach(wire);
+  all(); new MutationObserver(all).observe(document.body, { childList: true, subtree: true });
+})();
+/*SCROLLX_END*/
 
 /*UI2_START*/
 /* ---- Navigation v2: four main tabs plus a More menu; matchup screen trimmed; extras folded away ---- */
