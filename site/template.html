@@ -2639,7 +2639,7 @@ const TIDS = [1, 2, 3, 4, 5, 6];
 // ---- Reigning champions + player-name linking
 function reignRow() { return HIST_CHAMPS.filter(c => !c.voided && c.c).sort((a, b) => b.y - a.y)[0] || null; }
 const reignId = () => { const r = reignRow(); return r ? r.c : 0; };
-const crown = id => id && id === reignId() ? ' <span class="crw" title="Reigning NBB champions" aria-label="Reigning champions">\u{1F3C6}</span>' : '';
+const crown = id => '';
 let PNRE = null; // (linkNames below)
 function linkNames(txt) {
   if (!PNRE) { const nm = Array.from(new Set(P.map(p => p.name).filter(n => n && n.length > 4))).sort((a, b) => b.length - a.length); PNRE = nm.length ? new RegExp('(' + nm.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g') : false; }
@@ -2856,7 +2856,7 @@ function openPlayer(name) {
       if (run < ys.length) chips += '<span class="pchip k">Back with the ' + esc(TEAMS[tid].short) + '</span>';
     }
   }
-  if (tid && tid === reignId()) chips = '<span class="pchip k">\u{1F3C6} Reigning champions roster</span>' + chips;
+  if (tid && tid === reignId()) chips = '<span class="pchip k">Reigning champions roster</span>' + chips;
   const tbs = tbStatus(nm0 = name); if (tbs) chips = '<span class="pchip"><span class="tbt tb-' + tbs.b + '">' + BKL[tbs.b] + '</span> per the ' + esc(TEAMS[tbs.slot].short) + (tbs.asof ? ' as of ' + fmtISO(tbs.asof) : '') + (tbs.note ? ' · ' + esc(tbs.note) : '') + '</span>' + chips;
   if (titles.length) chips = '<span class="pchip ch' + (titles.length >= 3 ? ' lg' : '') + '">\u{1F3C6} ' + titles.length + '× NBB champion</span>' + chips;
   // accolades: championships first, then keeper selections, then awards, each tagged with the team of the time
